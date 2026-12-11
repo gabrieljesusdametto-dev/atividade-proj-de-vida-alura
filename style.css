@@ -1,0 +1,158 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #0d0d0d;
+    color: #fff;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 50px 20px;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+    font-weight: 500;
+    margin-bottom: 35px;
+    letter-spacing: -0.5px;
+    text-align: center;
+    width: 100%;
+    max-width: 900px;
+  }
+
+  h1::after {
+    content: '_';
+    color: #00ff88;
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  .tabs-container {
+    width: 100%;
+    max-width: 900px;
+    background: #1a1a2e;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+
+  .tabs {
+    display: flex;
+    background: #16213e;
+    border-bottom: 1px solid #0f3460;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 18px 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #a0a0b0;
+    background: transparent;
+    border: none;
+    transition: all 0.25s ease;
+    position: relative;
+    border-right: 1px solid #0f3460;
+  }
+
+  .tab:last-child {
+    border-right: none;
+  }
+
+  .tab:hover {
+    color: #fff;
+    background: #1f2a4a;
+  }
+
+  .tab.active {
+    background: #2a2a4a;
+    color: #fff;
+  }
+
+  .tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #00ff88;
+  }
+
+  .content {
+    padding: 55px 30px;
+    text-align: center;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #1a1a2e;
+  }
+
+  .goal-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 28px;
+    color: #fff;
+  }
+
+  .timer-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #00ff88;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .timer {
+    font-size: 1.35rem;
+    color: #e0e0e0;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tab-content {
+    display: none;
+    width: 100%;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .tab-content.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 700px) {
+    .tabs {
+      flex-wrap: wrap;
+    }
+    .tab {
+      flex: 1 1 50%;
+      font-size: 0.82rem;
+      padding: 14px 6px;
+    }
+    .content {
+      padding: 40px 18px;
+    }
+    .goal-title {
+      font-size: 1.35rem;
+    }
+  }
